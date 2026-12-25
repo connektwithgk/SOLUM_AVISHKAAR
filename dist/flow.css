@@ -1,0 +1,122 @@
+nav a,.view .heading h2{transform-origin:top left}
+nav a{position:relative}
+header nav{justify-content:center;gap:clamp(22px,3.4vw,64px)}
+nav a[hidden]{display:none!important}
+#main :is(#rescue,#resolve,#land).view:not([hidden]){animation:none}
+#main .view .heading h2{width:fit-content;position:relative;z-index:4;pointer-events:none}
+header{background:var(--ink)}
+#prepare{width:min(90%,1030px);padding:clamp(40px,6vw,84px) 0 70px;min-height:calc(100svh + 96px);scroll-margin-top:16px}
+#prepare .assistant{margin:0 0 28px}
+#prepare .assistant form{background:#194839}
+#prepare .assistant form:focus-within{background:#1e5644}
+#prepare .kicker{color:var(--lav);flex-wrap:wrap}
+#prepare .audioTrigger{margin-left:auto;border:1px solid var(--line);width:44px}
+#planTitle{margin:16px 0 12px;font-size:clamp(2.5rem,5vw,5rem);outline:none;letter-spacing:-.055em}
+#planTitle strong{font-weight:inherit}
+#planContext{color:var(--lav);font-size:.95rem;margin:0 0 24px}
+#planFocus{color:white;font-size:clamp(1.1rem,1.7vw,1.42rem);font-weight:600;max-width:48em;margin-bottom:7px}
+.official{display:flex;flex-wrap:wrap;gap:22px;margin-top:12px}
+.official a,#guide a:not(.line){color:var(--mint);text-decoration:underline;text-underline-offset:5px;font-size:.93rem}
+#guide{max-width:none;border-top:1px solid var(--line);margin-top:36px;padding:32px 0 0;scroll-margin-top:16px}
+#guide h3{font-size:clamp(1.55rem,3.2vw,2.4rem);margin:0}
+#packed{color:var(--lav);white-space:nowrap;font-weight:700}
+.pack{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;margin:24px 0}
+.pack label{line-height:1.55}
+.pack label:has(input:checked){text-decoration:line-through;text-decoration-color:#b4e5d47a}
+#guide .pack input{min-height:21px;height:21px}
+#prepare .line{display:inline-flex;align-items:center}
+#prepareAction.bridging,#prepare form.bridging{opacity:0}
+.bridge{position:fixed;top:0;left:0;z-index:4;cursor:pointer;overflow:hidden;border-radius:60px;background:color-mix(in srgb,#f9fefc,#194839 calc(var(--fill)*100%));border:1px solid #ffffff40;will-change:transform}
+.bridge>div{display:flex;align-items:center;position:absolute;inset:0;white-space:nowrap;gap:18px;padding:0 23px}
+.bridge .from{font-size:1.02rem;font-weight:700;color:var(--ink);justify-content:center}
+.bridge .to{padding-right:10px;gap:16px}
+.bridge .to svg{width:25px;height:25px;fill:none;stroke:var(--lav);stroke-width:1.65;flex:none}
+.bridge .to span{font-size:clamp(1rem,1.4vw,1.4rem);color:#c9eae0;overflow:hidden;flex:1}
+.bridge .to b{font-size:1.02rem;border-radius:40px;background:var(--white);color:var(--ink);padding:0 24px;line-height:48px}
+#prepare form{scroll-margin-top:clamp(16px,5.5vw,32px)}
+@media(max-width:760px){
+ #prepare{width:91%}
+ .pack{grid-template-columns:1fr}
+ header nav{gap:8px;justify-content:space-around}
+ html:not(:lang(en)) header nav{display:flex;justify-content:space-evenly;flex-wrap:wrap}
+ .bridge .to{gap:9px;padding:0 6px 0 15px}
+ .bridge .to svg{width:19px}
+ .bridge .to b{padding:0 15px;line-height:44px;font-size:.91rem}
+ .bridge .to span{font-size:1rem}
+ #guide{margin-top:24px;padding-top:24px}
+ #prepare .kicker{font-size:.7rem}
+ #planTitle strong{display:block}
+}
+@media(max-width:380px){.bridge .to svg{display:none}}
+#main .view .heading h2{z-index:6}
+#prepare .assistant input{ text-overflow:ellipsis }
+#prepare #planTitle{overflow-wrap:anywhere}
+@media(max-width:760px){#planTitle{font-size:clamp(2.1rem,9vw,3rem)}}
+#enableMotion{display:block;color:var(--lav);font-size:.95rem;padding:12px 0;text-decoration:underline;text-underline-offset:5px}
+.motionRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px 0 18px}
+.motionRow select{max-width:100%}
+#options #replayMotion{color:var(--lav)}
+#main .view .heading h2{will-change:transform}
+#main .view .heading h2:where(:not(:hover)){text-rendering:geometricPrecision}
+
+@font-face{font-family:Solum;src:url(brand.ttf);font-weight:800;font-display:swap}
+header{position:sticky;top:0}
+html{scroll-padding-top:var(--dock,100px)}
+.logo,body.premiere #unveil{font-family:Solum,sans-serif;font-weight:800;letter-spacing:.012em;gap:.075em;color:white}
+.logo{font-size:clamp(1.25rem,2.2vw,2rem)}
+.logo img,#unveil img{width:1em;height:1em;display:block}
+#atlas.view{animation:none}
+#prepare form{scroll-margin-top:0}
+#prepareAction.bridging,#prepare form.bridging{pointer-events:none}
+#plan,.assistant .answer{background:#0b4034;border:1px solid #bfffe333;border-radius:24px;padding:clamp(22px,4vw,52px);box-shadow:0 16px 56px #00211935}
+.assistant .answer{padding:22px 26px;animation:surface .85s var(--ease) both}
+#prepare .assistant{margin-bottom:20px}
+#prepare .suggest{margin-top:6px}
+#prepare .suggest button{padding:0 6px}
+#prepare .assistant form,.bridge{background:#f6fff9;color:var(--ink)}
+#prepare .assistant form:focus-within{background:white;box-shadow:0 0 0 5px #9cecc633}
+#prepare form input,#prepare form svg,.bridge .to svg{color:var(--ink)}
+#prepare form input::placeholder,.bridge .to span{color:#40675a}
+#prepare form button,.bridge .to b{background:#075441;color:white}
+#prepare .assistant{position:relative}
+#access{width:min(92%,460px);padding:0;background:#073b30;border:1px solid #bfffe338;box-shadow:0 32px 100px #001810aa;border-radius:30px;max-height:92dvh}
+#access::backdrop{background:#001b16be;backdrop-filter:blur(12px)}
+#closeAccess{position:absolute;top:10px;right:10px;z-index:1;font-size:26px;width:44px;height:44px}
+.signal{height:clamp(72px,17vh,144px);position:relative;display:grid;place-items:center;overflow:hidden;mask-image:linear-gradient(black 74%,transparent);background:radial-gradient(circle,#1a725a,transparent 70%)}
+.signal>*{position:absolute;width:60px}
+.signal i{border:1px solid #a2ffce7a;border-radius:50%;width:106px;aspect-ratio:1}
+.signal i:nth-child(2){width:178px;animation-delay:.13s}
+.signal i:nth-child(3){width:268px;animation-delay:.26s}
+.accessBody{padding:0 clamp(20px,5vw,38px) 32px;text-align:center}
+#accessTitle{font-size:clamp(25px,5vw,36px);margin:10px 0;letter-spacing:-.045em}
+#destination{text-transform:uppercase;letter-spacing:.16em;color:var(--mint);font-weight:700}
+#access p{font-size:15px;line-height:1.5;margin:10px 0 20px}
+#access label{text-align:left;display:block;margin:15px 0}
+#access label input{display:block;margin:6px 0}
+#access :is(.primary,.line){width:100%;justify-content:center;min-height:48px}
+#access button:disabled{opacity:.56;cursor:default}
+#access #authStatus{font-size:14px;margin:16px 0}
+#changePhone{min-height:44px}
+@keyframes surface{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pulseRing{from{opacity:0;transform:scale(.35)}60%{opacity:1}to{opacity:.4;transform:scale(1.06)}}
+html[data-motion=on] #access[open]{animation:surface .62s var(--ease)}
+html[data-motion=on] #access[open] .signal i{animation-name:pulseRing;animation-duration:2.2s;animation-iteration-count:2;animation-fill-mode:backwards}
+html[data-motion=on] #access[open] .accessBody>*{animation:surface .7s .09s var(--ease) backwards}
+html[data-motion=on] #access[open] .accessBody form{animation-delay:.2s}
+html[data-motion=on] #access[open] #practice{animation-delay:.3s}
+html[data-motion=on] .pack label{transition:color .3s,transform .4s var(--ease)}
+.pack label:has(:checked){color:var(--mint);transform:translateX(5px)}
+html[data-motion=on] #prepare.arrived #plan{animation:surface .95s var(--ease) backwards}
+html[data-motion=on] #prepare.arrived #plan>*{animation:surface .85s var(--ease) backwards;animation-delay:var(--delay)}
+html[data-motion=on] #prepare:not(.arrived) #plan:not(:focus-within){opacity:0}
+@media(max-width:420px){.logo{font-size:1.05rem}.accessBody{padding-bottom:18px}}
+#access>.audioTrigger{position:absolute;top:10px;left:10px;z-index:1}
+#access .signal{width:100%}
+#access #player{position:relative;inset:auto;max-width:100%}
+#prepare .assistant form input[type=search]{color:#042b24;background:none}
+#prepare .assistant form input[type=search]::placeholder{color:#365a51;opacity:1}
+#prepare .assistant form:focus-within svg{transform:scale(1.1)}
+.assistant form svg{transition:transform .42s var(--ease)}
+#main .view .heading h2{z-index:3}
+#main .view .heading h2.inFlight{z-index:6}
+#prepare form.bridging:focus-within{opacity:1}

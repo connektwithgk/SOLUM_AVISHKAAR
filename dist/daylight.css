@@ -1,0 +1,45 @@
+/* Light reading surfaces leave the navigation and cyclone hero intact. */
+.prepSurface,main:has(>#rescue:not([hidden])){background:#fff}
+#prepare,#rescue,#land #past{
+ color-scheme:light;--line:#d9e6e0;--card:#fff;--muted:#455f55;--lav:#08644c;--mint:#076749;--gold:#924600;
+ color:#102e25;accent-color:#08644c
+}
+#prepare :is(p,small),#rescue :is(p,small,.caption,.events,.receipt span,.incident span),#land #past :is(p,small){color:#405d53}
+#prepare #plan,#rescue :is(.queue,.paper),#land #past{
+ background:white;border:1px solid var(--line);box-shadow:0 10px 34px #1038270c
+}
+#prepare #planFocus,#planTitle,#rescue h2,#rescue h3,#land #past h3{color:#102e25}
+#prepare #planContext,#prepare #planTown,#rescue .kicker,#land #past .kicker{color:#09664e}
+#prepare #planTitle{font-size:clamp(2.1rem,4.4vw,4.5rem)}
+#prepare .assistant form,#rescue .assistant form,.bridge{
+ background:#fff;border:1px solid #aac6ba;box-shadow:0 5px 18px #0a533612;color:#13352b
+}
+#rescue .assistant input[type=search],#prepare .assistant input[type=search]{color:#11372b;background:transparent}
+#rescue .assistant input::placeholder,#prepare .assistant input::placeholder{color:#48645a;opacity:1}
+#prepare .assistant form:focus-within,#rescue .assistant form:focus-within{background:white;border-color:#07815d;box-shadow:0 0 0 4px #1382601a}
+#rescue .primary,#prepare .assistant .primary,#guide a.line,#rescue .cityHead button{background:#075440;color:white}
+#rescue .primary:hover,#prepare .assistant .primary:hover,#guide a.line:hover,#rescue .cityHead button:hover{background:#0b7055}
+#prepare .answer,#rescue .answer,#rescue .incident.active{background:#eff9f4;border:1px solid #78b69d;box-shadow:none}
+#rescue .incident{color:#143128}
+#rescue .incident:hover{border-color:#1b8263;background:#f6fbf8}
+#rescue :is(.incident .warning,.warn,#counts){color:var(--gold)}
+#rescue .incident .tag,#rescue .link,#rescue .relief a{color:#07654c}
+#rescue .line,#rescue select{background-color:#fff;color:#10362a;border:1px solid #b6cfc4}
+#rescue select{background-image:none;appearance:auto}
+#rescue .cityPanel{background:#f3f9f6;border:1px solid var(--line)}
+#rescue .pin{color:white;border-color:white;box-shadow:0 3px 9px #0c443326}
+#rescue .pin.on{background:#c4f9df;color:#083729;border-color:#075440}
+#rescue .waterControl{color:#14372c}
+#rescue #depth{accent-color:#08654d}
+#rescue .cityHead small{color:#294c40}
+#prepare .pack label:has(:checked){text-decoration-color:#549786}
+#prepare .audioTrigger:hover{background:#edf7f3}
+#land #past #eventsIndia section{background:#f6f9f8;border:1px solid #dfeae4}
+#land #past #eventsIndia h4{color:#085e45;font-size:1.36rem}
+#land #past #eventsIndia article{border-color:#d2e2db}
+#land #past #eventsIndia strong{font-size:1.12rem}
+#land #past :is(a,button){color:#066048}
+#land #past #eventsIndia small{margin-top:4px}
+#land #past #eventsIndia p{margin:10px 0}
+#rescue :focus-visible,#prepare :focus-visible,#past :focus-visible{outline-color:#0c8160}
+#prepare #planYear{color:#315a4e;border-color:#bed4cb}

@@ -1,0 +1,71 @@
+#land{max-width:1380px;padding-top:32px}
+#land .crumb,#land small{font-size:.84rem;color:#c8e3da;display:block;line-height:1.55;text-transform:none;letter-spacing:normal;font-weight:450}
+#land .heading{align-items:center;justify-content:space-between;flex-wrap:wrap;margin:34px 0 30px}
+#land .heading h2{font-size:clamp(2.4rem,4.9vw,4.9rem);letter-spacing:-.052em;line-height:1.12;text-transform:none}
+#land .kicker{color:var(--mint);letter-spacing:.11em;font-size:.79rem}
+#land p{font-size:1rem;line-height:1.65;margin:12px 0;color:#d3ece2}
+#land .heading p{font-size:1.12rem}
+#land label{display:block;font-weight:650;font-size:.93rem;line-height:1.5;min-width:0;margin:0}
+#land :is(select,input:not([type=range])){display:block;margin:7px 0 0;min-width:0;width:100%;max-width:100%;border-radius:12px;background-color:#062c24;color:white;padding:12px 14px;font-size:1rem;min-height:49px;border:1px solid #b2fddd44}
+#land select{padding-right:36px}
+#land .region{min-width:min(100%,230px);color:var(--mint)}
+#land .slab,#simCompare{background:#0b392f;border:1px solid #baffdf30;border-radius:24px;padding:clamp(18px,2.5vw,40px);margin:24px 0}
+#land .assessment,.fieldGrid,#eventsIndia{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:clamp(20px,3vw,54px)}
+#land h3{margin:0 0 12px;font-size:clamp(1.45rem,2.1vw,2rem);letter-spacing:-.035em;line-height:1.25}
+#survey .fieldGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:16px 0}
+#survey .primary{margin:18px 0 0}
+#land .line{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+#land .mapHead,#land .resultTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#land .placeMap{display:flex;flex-direction:column;gap:9px;padding:16px;background:#052d26;border-radius:18px;min-width:0;overflow-wrap:anywhere}
+#siteMap{width:100%;height:clamp(270px,24vw,390px);border-radius:12px;display:block;flex:1;min-height:250px}
+#land .placeMap small span{color:#ffd490}
+#land a,#land [data-track]{color:#adf6d4;font-weight:650;text-decoration:underline;text-underline-offset:4px;font-size:.94rem}
+#land #past h3,#assessmentResult h3{margin:22px 0 10px}
+#land #landTitle{font-size:clamp(1.7rem,3.2vw,3.3rem);overflow-wrap:anywhere}
+#assessmentResult{overflow-wrap:anywhere}
+#assessmentResult:not([hidden]){animation:surface .55s var(--ease)}
+#land .notice{background:#cdfae30c;border:1px solid #8abda453;padding:16px;border-radius:12px;margin:24px 0}
+#land table{width:100%;border-collapse:collapse;text-align:left;font-size:.97rem;line-height:1.6}
+#land :is(th,td){padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+#land thead{background:#052f27}
+#land td span{background:#ffd38d18;color:#ffda9c;display:inline-block;border-radius:7px;padding:4px 8px;white-space:nowrap;font-size:.84rem;font-weight:700}
+#eventsIndia{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+#eventsIndia section{background:#052e26;border-radius:18px;padding:20px}
+#eventsIndia h4{font-size:1.2rem;margin:0;color:var(--mint)}
+#eventsIndia article{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+#land [data-track]{margin-left:18px;min-height:38px}
+#simCompare summary{cursor:pointer;font-size:1.2rem;font-weight:700}
+@media(max-width:900px){#land .assessment,#eventsIndia{grid-template-columns:1fr}#siteMap{flex:auto}#land .heading{margin:20px 0}#land .region{width:100%}}
+@media(max-width:620px){#land table :is(tbody,tr,td,th){display:block;padding:4px 0;border:0}#land table tr{border-bottom:1px solid var(--line);padding:14px 0}#land thead{display:none}#land .heading h2{font-size:clamp(1.75rem,7.7vw,2.75rem)}#land .assessment{padding:15px}#land .placeMap{padding:10px}#survey .fieldGrid{gap:12px}#land #purpose{font-size:.92rem}#land .primary{font-size:.93rem;white-space:normal}#land .fieldGrid label:nth-child(-n+2){grid-column:1/-1}}
+@media print{
+ body:has(#land:not([hidden])) :is(header,footer,dialog,button,.skip,#toast,#player,#simCompare,.crumb,.heading,.assessment){display:none!important}
+ #land,#land *{color:#153a30!important;background:white!important;animation:none!important;box-shadow:none!important}
+ #land{padding:0;width:100%}#land .slab{border:0;padding:0}#land #past{break-before:page}#land tr,#land article:not(#assessmentResult){break-inside:avoid}
+}
+#siteMap{position:static;inset:auto;flex:none}
+#land #assessmentResult{max-width:none}
+#land .resultTop>div{min-width:0}
+#land .mapHead strong{max-width:100%;overflow-wrap:anywhere}
+#land .placeMap{justify-content:center}
+#land #pdfFile{display:inline-flex;color:var(--ink);text-decoration:none;align-items:center;justify-content:center;font-size:1rem;cursor:pointer}
+#survey .gridConsent{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;cursor:pointer}
+#gridData{width:20px;height:20px;min-height:20px;flex:none;accent-color:#075440;margin:2px 0}
+#survey .gridConsent small{display:block;font-weight:400;margin-top:5px;line-height:1.45}
+#loadEvidence:empty{display:none}
+.evidenceStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.evidenceStats>div{display:grid;gap:8px;background:#f1f8f4;padding:clamp(14px,2vw,28px);border:1px solid #cde2d7;border-radius:16px;overflow-wrap:anywhere}
+.evidenceStats strong{font-size:clamp(1.2rem,2vw,1.85rem);letter-spacing:-.04em;color:#075440}
+#layerList th:first-child{width:20%}
+#layerList td{width:40%}
+#layerList td span{margin-bottom:5px}
+#land #layerList a,#land #findings a{color:#086449;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+ .evidenceStats{grid-template-columns:1fr;gap:8px}
+ .evidenceStats>div{grid-template-columns:1fr auto;align-items:center}
+ .evidenceStats small:last-child{grid-column:1/-1}
+ #land #layerList :is(td,th){width:auto;white-space:normal}
+ #land #layerList table :is(tbody,tr,td,th){display:block;padding:6px 0;border:0}
+ #land #layerList tr{border-bottom:1px solid #cde2d7;padding:14px 0}
+ #land #layerList thead{display:none}
+}
+@media print{#land #assessmentResult .flex{display:none!important}}

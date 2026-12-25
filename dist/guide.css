@@ -1,0 +1,23 @@
+#prepare #plan,.assistant .answer.illustrated:not([hidden]){
+ display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,44px)
+}
+#prepare #planTitle{font-size:clamp(2rem,3.7vw,4rem);line-height:1.04}
+.assistant .answer.illustrated:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(180px,32%)}
+.answerCopy{width:100%;min-width:0}
+.answerCopy .kicker{display:flex;align-items:center;justify-content:space-between;color:#096247}
+.answerCopy p{margin:.5rem 0;line-height:1.55}
+.answerCopy>button{display:block;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#rescue .answerCopy .audioTrigger,#prepare .audioTrigger{color:#075440;background:white;border:1px solid #bdd9ce;width:44px}
+.guideMedia{position:relative;margin:0;overflow:hidden;border-radius:18px;background:#e4f3ed}
+.guideMedia img,.guideMedia video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.guideMedia button{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:white;background:#042b24ed;padding:10px 16px;border-radius:24px;font-size:.88rem;white-space:nowrap;min-height:44px}
+.guideMedia button:hover{background:#00634d}
+.guideMedia button:focus-visible{outline:3px solid #edae42}
+.talking .audioTrigger[aria-expanded=false] svg{display:block}
+.talking .audioTrigger[aria-expanded=false] .wave{display:none}
+@media(max-width:760px){
+ #prepare #plan,.assistant .answer.illustrated:not([hidden]){grid-template-columns:1fr;gap:14px}
+ .guideMedia{width:min(100%,430px);justify-self:center}
+ .assistant .answer{padding:16px}
+ .guideMedia button{font-size:.8rem;padding:8px 12px}
+}

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#042b24"><title>SOLUM · Coastal response drill</title>
+<link rel="stylesheet" href="ui.css"><link rel="icon" href="mark.svg">
+<script defer src="scenes.js"></script><script defer src="access.js"></script><script defer src="app.js"></script><script defer src="civic.js"></script>
+<link rel="stylesheet" href="green.css"><link rel="stylesheet" href="motion.css"><script defer src="words.js"></script><script defer src="experience.js"></script><link rel="stylesheet" href="flow.css"><script defer src="flow.js"></script><link rel="stylesheet" href="civic.css"><link rel="stylesheet" href="assessment.css"><script defer src="evidence.js"></script><script defer src="assessment.js"></script><link rel="stylesheet" href="daylight.css"><link rel="stylesheet" href="desks.css"><link rel="stylesheet" href="operations.css"><script defer src="operations.js"></script><link rel="stylesheet" href="guide.css"></head><body>
+<a class="skip" href="#main">Skip navigation</a>
+<header><div class="bar frame">
+<a class="logo" aria-label="SOLUM" data-literal href="#atlas"><span>S</span><img src="mark.svg" alt=""><span>LUM</span></a>
+<nav aria-label="Services"><a href="#rescue">Rescue Desk</a><a href="#resolve">Resolve</a><a href="#land">Report</a><a href="#officials">Officials</a></nav>
+<div class="actions"><button id="local"><svg width="19" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.8"/></svg><span id="town">Tekkali</span>⌄</button><label class="language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="code">EN</span><select id="locale" aria-label="Language"></select></label>
+</div></div></header>
+<aside hidden id="player" aria-label="Read aloud"><button id="hideVoice" aria-label="Close">×</button><h3>Read aloud</h3><div class="flex"><select aria-label="Language" id="spoken"></select><select id="voices" aria-label="Voice"></select><select aria-label="Speed" id="rate"><option>0.75×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option></select></div><p id="speechStatus" role="status"></p><div class="flex"><button id="say" class="primary">Play</button><button id="silence" class="line">Stop</button><button id="repeat" class="line">Replay</button></div></aside>
+<main id="main" tabindex="-1">
+<section id="atlas" class="view" hidden>
+<div class="stage"><div id="unveil" aria-hidden="true">SOLUM</div>
+<canvas id="ocean" aria-label="Historical track on a physical coastline map. The spiral is an artistic model."></canvas>
+<div class="frame intro">
+<div class="hero"><div class="kicker"><span class="spark"></span> Severe cyclone drill <em id="year"></em></div>
+<h1>Cyclone<br><strong id="storm">Titli</strong></h1>
+<p id="summary">Loading the historical track…</p>
+<div class="stats"><div><small>Wind speed</small><b id="wind"></b></div><div><small>Pressure</small><b id="pressure"></b></div></div>
+<button class="primary" id="prepareAction" aria-controls="prepare">How to prepare <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M12 2L3 6v6q1 6 9 10 8-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg></button>
+<button id="enableMotion" hidden>Enable animations</button>
+</div>
+<div class="tools"><button id="twoD">2D</button><button id="tilt">3D</button></div>
+<div class="zoom"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="fit">India</button></div>
+<div class="mapNote"><div id="watch"></div></div>
+</div></div>
+<div class="timeline frame">
+<button id="play" aria-label="Play history">▶</button>
+<div class="timestamp"><b id="time"></b><small id="position"></small></div>
+<div class="rail"><input type="range" id="clock" min="0" max="1" value="0" aria-label="Historical position"><div class="ends"><span id="first"></span><span id="legend">Solid · past &nbsp; / &nbsp; Dashed · later archive</span><span id="last"></span></div></div>
+<div class="step"><button id="prev" aria-label="Previous observation">‹</button><button id="next" aria-label="Next observation">›</button></div></div>
+<div class="prepSurface"><section class="frame" id="prepare" aria-labelledby="planTitle">
+<div class="planAnchor"></div>
+<div class="planLayout">
+<div id="plan" aria-live="polite">
+<div class="kicker"><span class="spark"></span><span>Exercise only</span><em id="planYear"></em><button class="audioTrigger" aria-label="Listen to this answer" aria-expanded="false" aria-controls="player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3zM17 8q4 4 0 8M20 5q7 7 0 14"/></svg><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div>
+<h2 id="planTitle" tabindex="-1"><span>Your plan for</span> <strong id="planTown"></strong></h2>
+<p id="planContext"></p>
+<p id="planFocus"></p>
+<p>Check official warnings for your area. Follow local evacuation instructions.</p>
+<div class="official"><a href="https://sachet.ndma.gov.in/">NDMA Sachet</a><a href="https://rsmcnewdelhi.imd.gov.in/">IMD</a></div>
+</div>
+</div>
+<article id="guide">
+<div class="row"><h3>Essentials checklist</h3><output id="packed"></output></div>
+<div class="pack"><label><input type="checkbox"> Store drinking water and dry food.</label><label><input type="checkbox"> Check your torch, radio and batteries.</label><label><input type="checkbox"> Secure loose items outside before strong winds arrive.</label><label><input type="checkbox"> Pack medicines and any special food your family needs.</label></div>
+<div class="row wrap"><a href="https://dgfscdhg.gov.in/cyclones">Ministry of Home Affairs cyclone guidance</a><a class="line" href="#rescue">Open Rescue Desk</a></div>
+</article></section></div>
+<div class="frame sources"><a href="#news">Local bulletin</a><button id="compare">Compare earlier tracks</button><button class="source">Map sources</button><a id="start" href="#rescue">Rescue Desk</a></div><div class="light"><div class="frame"><div class="row"><h2>Coastal replays</h2><a href="#archive">Full archive</a></div><div id="shortcuts"></div>
+<p class="foot">NOAA IBTrACS v04r01 · Natural Earth coastline · Terrain shading and storm clouds are illustrative. Positions are historical, not forecasts. <button class="link source">Data notes</button></p></div></div>
+</section>
+<section id="rescue" class="view frame desk" hidden>
+<div class="heading"><div><div class="kicker">Training only · No emergency dispatch</div><h2>Rescue Desk</h2></div><button id="help" class="primary">EMERGENCY SOS</button></div>
+<div class="row wrap"><div id="total" aria-live="polite"></div><div class="flex"><span class="sync"></span><select class="zones" id="zone" aria-label="Exercise area"></select></div></div>
+<div id="mine"></div>
+<div class="deskGrid">
+<div>
+<div class="cityPanel">
+<canvas id="city" aria-label="Fictional flood exercise. Select a locality or use the matching queue."></canvas><div id="pins"></div>
+<div class="cityHead"><div><small>Uniform depth · simulated</small><h3 id="depthLabel">1.4 m</h3></div>
+<div class="flex"><button id="rotate" aria-label="Rotate scene">↻</button><button id="flat">2D</button></div></div>
+<div class="waterControl"><label for="depth">0 m</label><input id="depth" type="range" min="0" max="40" value="14" step="1" aria-label="Simulated flood depth in decimetres"><span>4 m</span></div></div>
+<p class="caption">Numbers count open reports, not people. Synthetic terrain and depth. Do not navigate from this view.</p>
+<details class="relief"><summary>Food, shelter and contacts</summary><p>Fictional locations for this drill only. Do not travel here.</p><p>School hall · Temporary shelter, 30 places</p><p>Community kitchen · Meals and water, 12–3 pm IST</p><p>In the drill, share your area, floor and group size using the request form. In a real emergency in India call <a href="tel:112">112</a>. Verify relief points with local authorities through <a href="https://sachet.ndma.gov.in/">NDMA Sachet</a>.</p></details><div id="detail" class="paper"></div></div>
+<aside class="queue"><div class="row"><h3>Incident queue</h3><button class="link" id="allZones">All areas</button></div>
+<div id="counts"></div>
+<div id="list"></div><details><summary id="closedCount">Confirmed</summary><div id="closed"></div></details></aside></div>
+</section>
+
+<dialog id="report"><button data-close aria-label="Close">×</button><div class="formWrap"><div><div class="kicker" id="reportBadge">Exercise only</div><h2 id="reportTitle">Emergency SOS</h2><p id="notice"></p>
+<div class="flex"><select id="lang" aria-label="Language"></select><span class="sync"></span></div>
+<div id="receipts" aria-live="polite"></div></div>
+<form class="paper" id="request">
+<label><span id="lzone"></span><select class="zones" id="area"></select></label>
+<label>Locality (optional)<select id="localityPick"></select></label>
+<div class="two"><label><span id="lfloor"></span><select id="floor"></select></label>
+<label><span id="lcount"></span><select required id="people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+<label><span id="lneed"></span><select id="need"></select></label>
+<button class="primary" id="submit">Send</button><div id="message" role="status"></div></form>
+</div></dialog>
+<section id="archive" class="view frame" hidden><div class="heading"><div><div class="kicker">North Indian Ocean · NOAA IBTrACS</div><h2>Storm archive</h2></div><button class="line source">Data notes</button></div>
+<p>1,852 main tracks · 57,755 recorded positions · 1842–2025. Includes offshore storms and unnamed systems. These are not Indian landfall counts.</p>
+<p class="caption">Tracks by decade · select a bar to filter, select again to clear. Earlier records are incomplete. The last decade ends in 2025.</p><div id="chart"></div>
+<div class="filters"><input type="search" id="find" aria-label="Find a storm" placeholder="Storm name, year or ID"><select id="season" aria-label="Season"><option value="">All seasons</option></select><span id="matches"></span></div>
+<div id="rows"></div><div class="row pages"><button id="backPage" class="line">Previous</button><span id="pageNo"></span><button id="more" class="line">Next</button></div>
+</section>
+<section id="land" class="view frame" hidden>
+
+<div class="heading"><div><div class="kicker">Land assessment · Before you build</div><h2>Report</h2>
+<p>Check your site location and see which records you still need.</p></div>
+<label class="region">Your location<select id="siteZone" class="zones" aria-label="Regional preset"></select></label></div>
+<div class="assessment slab">
+<form id="survey">
+<h3>Start a land assessment</h3>
+<p>Choose a town or enter the coordinates of your site in India.</p>
+<label>Site / locality<input id="locality" required maxlength="75" list="placeList" autocomplete="off" pattern=".*\S.*"></label><datalist id="placeList"></datalist>
+<div class="fieldGrid">
+<label>Proposed use<select id="purpose"><option>Individual home</option><option>Apartment building</option><option>Commercial building</option><option>Public facility</option><option>Agricultural land</option></select></label>
+<label>Plot area (m²)<input type="number" id="square" min="1" max="100000000" step="any" value="240" required></label>
+<label>Latitude<input id="lat" type="number" step="any" min="6" max="38" required></label>
+<label>Longitude<input id="lon" type="number" step="any" min="68" max="98" required></label>
+</div>
+<small id="pointInfo" role="status"></small>
+<label class="gridConsent"><input type="checkbox" id="gridData"><span>Include online elevation and 2025 precipitation<small>Sends only the selected coordinates as query data to Open-Meteo. Regional records work offline once loaded.</small></span></label>
+<small id="loadEvidence" role="status"></small>
+<button class="primary" id="createLand">Create land report →</button>
+</form>
+<div class="placeMap">
+<div class="mapHead"><strong id="mapName"></strong><button id="extent" class="line">India view</button></div>
+<canvas id="siteMap" role="img" aria-label="Regional site map"></canvas>
+<small>● Selected location</small>
+<small>Natural Earth coastline · Regional context only. No plot boundaries.</small>
+<a id="streetMap" target="_blank" rel="noopener">Open street map ↗</a>
+</div></div>
+<article id="assessmentResult" class="slab" hidden tabindex="-1">
+<div class="kicker">Preliminary due diligence report</div>
+<div class="resultTop"><div><h3 id="landTitle" data-literal></h3><p id="reportMeta" data-literal></p></div><div class="flex"><a class="primary" id="pdfFile" download>Download PDF ↓</a><button class="line" id="printFile">Print</button></div></div>
+<div id="findings" data-literal></div><p class="notice"> No parcel records or site survey have been verified. This checklist cannot establish ownership, construction suitability or permission to build.</p>
+<div id="layerList"></div>
+<h3 id="useTitle"></h3><p id="useText"></p>
+<h3>Before you commit</h3><p id="commitText">Collect dated records, arrange site investigations and review the findings with qualified local professionals. Confirm approvals with the relevant authorities.</p>
+</article>
+</section>
+<section id="resolve" class="view frame desk" hidden>
+<div class="civicTop"><a class="line" id="staff" href="#officials">Officials access ↗</a><small id="placeTag"></small></div>
+<div class="heading"><div><h2>Resolve</h2></div><button class="primary" id="raise">Raise a complaint ↗</button></div>
+<div id="citizens">
+<div id="workCounts"></div>
+<div class="boardTitle"><h3>Your neighbourhood, in progress.</h3><label>Show <select id="issueFilter"><option value="">All issues</option><option value="active">In progress</option><option value="waiting">Awaiting next step</option><option value="done">Resolved</option><option value="mine">My reports</option></select></label></div>
+<div class="workGrid"><div><h4>Reported problems</h4><div id="issues"></div></div><article id="progress" class="workPanel" tabindex="-1"></article></div>
+<div class="boardTitle callout"><div><h3>Something still needs attention?</h3><p>Share the problem, location and a supporting photo or video.</p></div><button class="primary" id="raiseMore">Raise a complaint ↗</button></div>
+</div>
+</section>
+<section id="officials" class="view frame" hidden>
+<div class="heading"><div><div class="kicker">Training only · No emergency dispatch</div><h2>Officials</h2></div></div>
+<section id="officialLogin"><form id="staffForm"><img src="mark.svg" alt="" width="44"><h3>Sign in to coordinate teams</h3><label>Workspace<select id="role"><option value="coordinator">District coordination officer</option><option value="rescue">Rescue team lead</option></select></label><div id="sampleLogin"><label>Demo access code<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" required></label><p>Public demo · Training code <b>1042</b> · Fictional records only. No government connection.</p></div><p id="loginError" role="alert"></p><button class="primary">Open workspace →</button></form></section>
+<section id="office" hidden>
+<div class="boardTitle"><h3 id="roleName"></h3><button class="line" id="exitOffice">Sign out</button></div>
+<div class="opsTabs"><button id="dispatchTab" aria-pressed="true">Rescue coordination</button><button id="worksTab" aria-pressed="false">Repair planning</button></div>
+<section id="dispatch">
+<div id="opsSummary"></div>
+<div id="opsGrid">
+<div><article class="workPanel"><div class="row"><h3>Rescue zones</h3><span>Open groups</span></div>
+<div id="zoneMap"><canvas aria-hidden="true"></canvas><div id="markers"></div></div>
+<p>Town centres only. Select a marker to see requests. These are simulated locations, unsuitable for navigation.</p>
+<div id="zoneRows"></div></article>
+<article class="workPanel"><h3>Team deployments</h3><div id="roster"></div></article></div>
+<div><article class="workPanel"><div class="row"><h3 id="dispatchZone"></h3><select id="dispatchFilter" aria-label="Case status"><option>Open</option><option>Closed</option></select></div>
+<div id="groups"></div><div id="operationsDetail"></div></article>
+<article class="workPanel" id="compose" hidden><h3>Team message</h3>
+<p>Review the drill message. Your messaging app handles sending. Use a consenting test contact only.</p>
+<label>Team mobile number<input type="tel" id="recipient" placeholder="+91 …" autocomplete="off" maxlength="22"></label>
+<label>Optional instructions<textarea id="instruction" maxlength="220" rows="2"></textarea></label>
+<p id="draft" data-literal></p>
+<div class="flex"><button id="smsDraft" class="primary">Open SMS</button><button id="waDraft" class="line">WhatsApp ↗</button><button class="link" id="copyDraft">Copy text</button></div>
+<p role="status" id="draftStatus"></p></article></div>
+</div></section><div id="repairs" hidden>
+<div class="workGrid">
+<section class="workPanel"><h3>Suggested repair priorities</h3><p>Demo ranking by severity, then report ID. Check dependencies before assigning work.</p><div id="priorities"></div></section>
+<section class="workPanel"><h3>Resources at a glance</h3>
+<div class="pairs"><label>Available funds (₹)<input type="number" id="budget" min="0" max="999999999" required></label><label>Available crew<input type="number" id="capacity" min="0" max="99999" required></label></div>
+<div id="totals" aria-live="polite"></div><button class="line" id="exportPlan">↓ Export resource plan</button><p>Illustrative estimates for open work only.</p></section>
+<form class="workPanel" id="publish"><h3>Share a progress update</h3>
+<label>Issue<select id="task"></select></label>
+<p id="taskSite"></p><button id="taskMedia" type="button" class="line" hidden>View attachment</button><fieldset><div class="pairs">
+<label>Status<select id="phase"></select></label><label>Progress (%)<input type="number" min="0" max="100" id="percent" required></label>
+<label>Assigned crew<input type="number" min="0" max="9999" id="workers" required></label>
+<label>Estimated cost (₹)<input type="number" min="0" max="999999999" id="cost" required></label>
+<label>Work hours<input type="number" min="0" max="9999" id="hours" required></label>
+<label>Responsible team<input maxlength="70" id="team" required></label>
+<label>Priority<select id="urgency"><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+</div><label>Public update<textarea id="workMessage" maxlength="450" required rows="4"></textarea></label>
+<p id="impact" aria-live="polite"></p>
+<button class="primary">Publish demo update →</button></fieldset>
+<p id="savedUpdate" role="status"></p><small>Updates stay in this browser.</small></form>
+<section class="workPanel"><h3>Prevent the next disruption</h3><ol class="checks"><li>Review unresolved hazards.</li><li>Confirm required clearances with the responsible team.</li><li>Check access for response vehicles.</li><li>Record inspection before closing work.</li></ol><h3>Local update history</h3><p>Editable demo records on this device.</p><div id="historyLog"></div></section>
+</div></div></section></section>
+<section id="news" class="view frame desk" hidden><div class="kicker">Routine drill · Sample bulletin</div><h2>Local updates</h2><article class="paper"><small id="district"></small><h3>Monsoon preparedness</h3><p>In this exercise, routine rain is expected this evening. Check the district bulletin before leaving home and keep emergency supplies dry. This scenario has no severe alert. Live conditions are unknown.</p><h3>Official sources</h3><p>Verify current warnings with the issuing authority. This exercise is written by SOLUM.</p><div class="sources"><a href="https://sachet.ndma.gov.in/">NDMA Sachet</a><a href="https://mausam.imd.gov.in/">IMD weather</a><a href="https://rsmcnewdelhi.imd.gov.in/">IMD cyclone centre</a></div><details><summary>Optional news and social coverage</summary><p><a href="https://www.thehindu.com/">The Hindu</a> · <a href="https://x.com/Indiametdept">IMD on X</a>. Compare timestamps with official bulletins. These links are not the source of the drill.</p></details></article><a class="line" href="#atlas">Simulate severe cyclone</a></section>
+</main>
+<footer class="frame civicFoot"><a href="#atlas">SOLUM</a><a href="#news">Local updates</a><a href="#archive">Storm archive</a><button id="about">Sources &amp; transparency</button><button id="logout" hidden>Sign out</button></footer>
+
+<dialog id="locationBox"><button data-close aria-label="Close">×</button><h3>Choose a drill area</h3><p>Location stays on this device. The drill uses the selected town.</p><button id="gps" class="line">Use my location</button><p id="geo" role="status"></p><div id="towns"></div></dialog>
+<dialog id="complaint"><button data-close aria-label="Close">×</button><form id="works"><h3>Report damage</h3><p>Local exercise only. Use fictional details.</p><label>Category<select id="kind"></select></label><label>Landmark<input id="street" required maxlength="60" pattern=".*\S.*"></label><label>What happened?<input id="fault" required maxlength="140" pattern=".*\S.*"></label><label>Photo or video · optional, up to 5 MB<input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" id="proof"></label><p id="proofError" role="alert"></p><button class="primary">Save complaint</button></form></dialog>
+<dialog id="nearby"><div class="row"><h3>Earlier tracks</h3><button id="closeCompare" aria-label="Close comparison">×</button></div><p id="how"></p><div id="similar"></div><p>Each result is a different archived system. Distances use recorded positions, not exact closest approach. No probability or forecast is implied.</p></dialog>
+<dialog id="notes"><div class="row"><h3>About this exercise</h3><button id="dismiss" aria-label="Close">×</button></div>
+<p>SOLUM is a rehearsal tool. It cannot send real alerts, contact authorities or dispatch help. In India, call <a href="tel:112">112</a> for a real emergency.</p>
+<h3>What is historical?</h3><p><a href="https://www.ncei.noaa.gov/products/international-best-track-archive" target="_blank" rel="noopener">NOAA NCEI IBTrACS v04r01</a> · NI main-track rows through 2025, excluding four systems entirely north of 40°N. Combined coordinates may be interpolated. WMO wind in knots and pressure in hPa are omitted when unavailable. Times are shown in IST. Early coverage is incomplete. Coastline from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. No political boundaries.</p>
+<h3>What is simulated?</h3><p>Cloud geometry, exercise triggers, buildings, sites, teams and households are illustrative. The dashed path shows later historical positions. It makes no prediction.</p>
+<h3>What is connected?</h3><p>Drill data stays in this browser or on your local training server. No IMD, NDMA or government dispatch feed is connected. For official information visit <a href="https://sachet.ndma.gov.in/">NDMA Sachet</a> or <a href="https://rsmcnewdelhi.imd.gov.in/">RSMC New Delhi</a>.</p></dialog>
+<div id="toast" role="status"></div>
+</body></html>

@@ -1,0 +1,60 @@
+/* Shared daylight palette for service pages and their forms. */
+main:has(>:is(#resolve,#officials):not([hidden]),>#land:not([hidden])){background:white}
+:is(:is(#resolve,#officials),#land,#report,#officialLogin,#complaint){
+ color-scheme:light;--line:#d9e6e0;--card:white;--muted:#455f55;--lav:#08644c;--mint:#076749;--gold:#924600;
+ background:white;color:#102e25;accent-color:var(--lav)
+}
+:is(:is(#resolve,#officials),#land,#report,#officialLogin,#complaint) :is(p,small,.receipt span,.sync){color:var(--muted)}
+:is(:is(#resolve,#officials),#land,#report,#officialLogin,#complaint) :is(.kicker,a,.link,.civicFoot a:first-child){color:var(--lav)}
+:is(:is(#resolve,#officials),#land,#report,#officialLogin,#complaint) :focus-visible{outline-color:#07815d}
+:is(:is(#resolve,#officials),#land,#report,#officialLogin,#complaint) :is(.paper,.plot,.summaryTile,.workPanel,.workRow,.slab,#simCompare){
+ background:white;color:#102e25;border:1px solid var(--line);box-shadow:0 6px 24px #0a39230b
+}
+:is(:is(#resolve,#officials),#land,#report,#officialLogin,#complaint) :is(input:not([type=range]),textarea,select,.line){
+ background:white;color:#12372a;border:1px solid #b2cbbf;appearance:auto
+}
+:is(:is(#resolve,#officials),#land,#report,#officialLogin,#complaint) .primary,#land #pdfFile{background:#075440;color:white}
+:is(:is(#resolve,#officials),#land,#report,#officialLogin,#complaint) .primary:hover,#land #pdfFile:hover{background:#0b7055}
+:is(:is(#resolve,#officials),#land,#report,#officialLogin,#complaint) :is(.line,.audioTrigger):hover{background:#eff9f4;color:#075440}
+:is(#resolve,#officials) .summaryTile b{color:#102e25}
+:is(#resolve,#officials) .summaryTile:nth-child(3) b{color:var(--mint)}
+:is(#resolve,#officials) .summaryTile:nth-child(4) b{color:var(--gold)}
+:is(#resolve,#officials) :is(.workRow[aria-pressed=true],.workRow:hover,.priorityRow:hover){background:#eff9f4;border-color:#288462}
+:is(#resolve,#officials) :is(aside,.checks li,#impact,.priorityRow>b,.callout),#issues .workRow svg,#land :is(.notice,thead,.placeMap){
+ color:#114533;background:#f2f9f5;border-color:var(--line)
+}
+:is(#resolve,#officials) .badge,:is(#resolve,#officials) .meter{background:#edf3f0;color:#405b50}
+:is(#resolve,#officials) .badge.Critical{background:#ffeae6;color:#9b3325}
+:is(#resolve,#officials) :is(.badge.High,#impact.short),#land td span{background:#fff2da;color:#854300}
+:is(#resolve,#officials) :is(.badge.active,.badge.done){background:#dcf6e9;color:#006349}
+:is(#resolve,#officials) :is(.meter i,.milestones .passed:before){background:#138058}
+#land .placeMap small span,#report .warn{color:var(--gold)}
+#officialLogin img{background:#075440;padding:6px;border-radius:12px}
+#officialLogin #loginError,#complaint #proofError,#report #message{color:#993626}
+#main :is(:is(#resolve,#officials),#land,#rescue) .heading{margin:0 0 26px;align-items:flex-end;flex-wrap:wrap}
+:is(#resolve,#officials) .civicTop{margin-bottom:12px}
+#main :is(:is(#resolve,#officials),#land,#rescue) .heading h2{
+ font-size:clamp(3rem,8.6vw,10rem);text-transform:uppercase;letter-spacing:-.055em;line-height:1.06;
+ margin:14px 0 0;color:#102e25;transform-origin:center
+}
+#main :is(#resolve,#officials) .heading h2{margin-top:0}
+#main #land .region{margin-bottom:12px}
+#report{width:min(94%,540px);padding:clamp(18px,3vw,32px);max-height:92dvh}
+#report .formWrap{display:block;margin:0}
+#reportBadge{min-height:40px;padding-right:108px}
+#reportTitle{font-size:clamp(28px,4vw,40px);margin:8px 0}
+#report #notice{font-size:15px;margin:10px 0 16px}
+#report #request{padding:18px 0 0;border:none;border-top:1px solid var(--line);border-radius:0;box-shadow:none;margin-top:16px}
+#request label{font-weight:650;margin-bottom:14px}
+#report .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#report select{min-height:45px;margin-top:4px;padding:9px 12px;font-size:16px}
+#report #lang{margin:0;font-size:14px}
+#report #submit{width:100%;justify-content:center}
+#report #receipts{max-height:110px;overflow:auto}
+#report .receipt{background:#f2f9f5;padding:8px}
+@media(max-width:720px){
+ #main :is(#rescue,:is(#resolve,#officials),#land) .heading h2{font-size:11.6vw}
+ #main :is(#rescue,:is(#resolve,#officials),#land) .heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:18px}
+ #main #land .region{width:100%;margin:0}
+}
+html:not(:lang(en)) #main :is(#rescue,:is(#resolve,#officials),#land) .heading h2{font-family:inherit;font-size:clamp(2rem,5.5vw,7rem)}
